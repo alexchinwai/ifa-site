@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://gateway.umami.is; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://gateway.umami.is https://api.web3forms.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
   <title>儲蓄保單整理表｜初級大人的財商進化學院</title>
   <meta name="description" content="按需要用錢的年份，分開整理保證與非保證金額、往後供款及待核實問題。可在自己的裝置填寫、保存或下載空白 PDF。" />
   <meta name="author" content="初級大人的財商進化學院" />
@@ -61,9 +61,20 @@
     .field--wide{grid-column:1/-1;}
     .field label{display:block;color:var(--navy);font-size:15px;font-weight:500;line-height:1.65;margin-bottom:8px;}
     .field .hint{display:block;font-size:13px;font-weight:400;color:#6f6b61;margin-top:3px;line-height:1.75;}
-    .field input,.field select,.help-select{width:100%;min-width:0;min-height:48px;padding:12px;border:1px solid #bdb8aa;border-radius:2px;font:inherit;font-size:16px;color:var(--navy);background:white;}
-    .field input::placeholder{color:#777368;opacity:1;}
-    .field input[aria-invalid="true"]{border-color:var(--risk);box-shadow:0 0 0 1px var(--risk);}
+    .field input,.field select,.field textarea,.help-select{width:100%;min-width:0;min-height:48px;padding:12px;border:1px solid #bdb8aa;border-radius:2px;font:inherit;font-size:16px;color:var(--navy);background:white;}
+    .field textarea{min-height:84px;resize:vertical;line-height:1.75;}
+    .field input::placeholder,.field textarea::placeholder{color:#777368;opacity:1;}
+    .field input[aria-invalid="true"],.field select[aria-invalid="true"],.field textarea[aria-invalid="true"]{border-color:var(--risk);box-shadow:0 0 0 1px var(--risk);}
+    .book-section{margin-top:34px;background:var(--cream);border:1px solid var(--line-2);border-top:2px solid var(--navy);padding:28px 26px;scroll-margin-top:95px;}
+    .book-section h2{font-size:clamp(23px,4.5vw,29px);margin:10px 0 12px;}
+    .book-promise{font-size:14px;line-height:1.85;color:#565550;background:white;border-left:3px solid var(--gold);padding:13px 16px;margin-top:14px;}
+    .book-form{margin-top:22px;}
+    .book-pics{margin-top:20px;padding-top:18px;border-top:1px solid var(--line-2);}
+    .book-pics__note{font-size:13px;line-height:1.85;color:#565550;margin-top:10px;}
+    .book-pics__note strong{color:var(--navy);font-weight:600;}
+    .book-ok{background:white;border:1px solid var(--line-2);border-left:3px solid var(--navy);padding:20px 22px;margin-top:18px;}
+    .book-ok h3{font-size:20px;margin-bottom:8px;}
+    .book-ok p{font-size:15px;line-height:1.85;}
     .field-error{display:block;color:#914a36;font-size:13px;line-height:1.6;margin-top:6px;}
     .check-list{display:grid;gap:12px;margin-top:4px;}
     .check{display:flex;align-items:flex-start;gap:11px;line-height:1.8;font-size:15px;color:var(--navy);cursor:pointer;}
@@ -124,7 +135,7 @@
       .field-grid{grid-template-columns:1fr;gap:21px;}
       .group{padding:20px 16px;}
       .group legend{font-size:19px;}
-      .example,.next-card,.help-panel{padding:19px 17px;}
+      .example,.next-card,.help-panel,.book-section{padding:20px 17px;}
       .hero-actions{align-items:stretch;}
       .hero-actions .btn{width:100%;}
       .actions .btn{flex:1 1 180px;}
@@ -138,7 +149,7 @@
     @media print{
       @page{size:A4;margin:18mm;}
       body{background:white;font-size:11pt;color:#222;}
-      .card-nav,.intro,.worksheet,.section--setup,.next-actions,.learn-panel,.help-panel,.sources,.card-footer,.actions,.saved-text,.status,.result-badge{display:none!important;}
+      .card-nav,.intro,.book-section,.worksheet,.section--setup,.next-actions,.learn-panel,.help-panel,.sources,.card-footer,.actions,.saved-text,.status,.result-badge{display:none!important;}
       .worksheet-page{max-width:none;padding:0;}
       .print-heading{display:block;font-size:11pt;margin-bottom:14px;color:#555;}
       .results{margin:0;padding:0;border:0;}
@@ -168,10 +179,11 @@
         <h1>儲蓄保單整理表</h1>
         <p class="standfirst">幾年後需要用錢，先對清楚保單的哪一行？把用錢年份、保證與非保證金額、往後供款放在一起，留下需要查清的問題。</p>
         <div class="hero-actions">
-          <a class="btn btn--solid" href="#worksheet-start">在本頁填寫</a>
+          <a class="btn btn--solid" href="#book">預約免費 20 分鐘線上對數</a>
+          <a class="btn btn--ghost" href="#worksheet-start">在本頁自行整理</a>
           <a class="btn btn--ghost" href="savings-policy-worksheet.pdf" download="儲蓄保單整理表.pdf">下載空白填寫版 PDF</a>
         </div>
-        <p class="page-note">不用登入或留聯絡資料。填寫內容只在本頁處理，不會上傳；請不要填姓名、保單號碼或其他身分資料。你可以完成後自行保存。</p>
+        <p class="page-note">自行填寫整理表不用登入或留聯絡資料，填寫內容只在本頁處理，不會上傳；請不要在整理表內填寫姓名、保單號碼或其他身分資料。如需顧問協助核對，可於下方預約免費 20 分鐘線上對數。</p>
       </header>
 
       <div class="step-strip" aria-label="整理次序">
@@ -189,6 +201,71 @@
         </div>
       </section>
     </div>
+
+    <section class="book-section" id="book" aria-labelledby="book-heading">
+      <p class="kicker">免費首輪對數 · 兩步透明承諾</p>
+      <h2 id="book-heading">預約免費 20 分鐘線上對數核對</h2>
+      <p class="section-intro">預約免費 20 分鐘線上對數核對（首輪不收費）。首輪核對只拆解保證現金流與條款限制，原有保單條款合適者會直接建議保留，絕不硬銷；線上對數可不開啟鏡頭，只共享畫面核對數字。</p>
+      <p class="book-promise">核對後如你主動希望比較其他機構方案，才由香港持牌獨立理財顧問（IA · MPFA）以真實身份另行說明服務及報酬安排。</p>
+      <noscript><p class="book-promise">本預約表單需要 JavaScript 傳送。你亦可前往<a class="small-link" href="https://www.threads.com/@fq_adulting" target="_blank" rel="noopener noreferrer">初級大人 Threads（@fq_adulting）</a>私訊留下大概年份與疑問（請勿傳送身份證號碼或保單號碼）。</p></noscript>
+      <form class="book-form" id="booking-form" novalidate>
+        <input type="checkbox" id="book-botcheck" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" hidden />
+        <div class="field-grid">
+          <div class="field">
+            <label for="book-name">稱呼</label>
+            <input id="book-name" name="稱呼" type="text" required autocomplete="name" maxlength="80" placeholder="例如陳小姐、Chris" aria-describedby="book-name-error" />
+            <span class="field-error" id="book-name-error" hidden></span>
+          </div>
+          <div class="field">
+            <label for="book-whatsapp">WhatsApp 號碼</label>
+            <input id="book-whatsapp" name="WhatsApp" type="tel" required inputmode="tel" autocomplete="tel" maxlength="30" placeholder="例如 9123 4567" aria-describedby="book-whatsapp-error" />
+            <span class="field-error" id="book-whatsapp-error" hidden></span>
+          </div>
+          <div class="field">
+            <label for="book-slot">偏好時段</label>
+            <select id="book-slot" name="偏好時段" required aria-describedby="book-slot-error">
+              <option value="">請選擇偏好時段</option>
+              <option value="平日午間（12:30–14:00）">平日午間（12:30–14:00）</option>
+              <option value="平日晚上（19:30–21:30）">平日晚上（19:30–21:30）</option>
+              <option value="週末時段">週末時段</option>
+              <option value="其他（由顧問 WhatsApp 確認）">其他（由顧問 WhatsApp 確認）</option>
+            </select>
+            <span class="field-error" id="book-slot-error" hidden></span>
+          </div>
+          <div class="field">
+            <label for="book-source">你在哪裡看到我們（選填）</label>
+            <select id="book-source" name="你在哪裡看到我們">
+              <option value="">請選擇（選填）</option>
+              <option value="Threads">Threads</option>
+              <option value="Instagram">Instagram</option>
+              <option value="搜尋引擎">搜尋引擎</option>
+              <option value="朋友介紹">朋友介紹</option>
+              <option value="其他">其他</option>
+            </select>
+          </div>
+          <div class="field field--wide">
+            <label for="book-question">最想核對的問題（選填）<span class="hint">簡短寫下想核對的年份、條款或疑問即可，請勿填寫身份證號碼或保單號碼。</span></label>
+            <textarea id="book-question" name="最想核對的問題" rows="2" maxlength="500" placeholder="請勿填寫身份證號碼或保單號碼"></textarea>
+          </div>
+        </div>
+        <div class="book-pics">
+          <label class="check">
+            <input id="book-consent" type="checkbox" required aria-describedby="book-consent-error" />
+            <span>我已閱讀並同意下方個人資料收集聲明，同意顧問經 WhatsApp 聯絡以確認免費 20 分鐘線上對數核對時段。</span>
+          </label>
+          <span class="field-error" id="book-consent-error" hidden></span>
+          <p class="book-pics__note"><strong>個人資料收集聲明（PICS）：</strong>所填資料只用於安排免費首輪線上對數核對及聯絡確認時段，絕不出售或作其他用途。按下提交後，資料將經 Web3Forms 傳送至顧問電郵；我們會保留有關資料 12 個月，或於你隨時要求時刪除。你有權隨時聯絡查閱、更正或要求刪除你的個人資料。<strong>請勿在此或首次聯絡時提供身份證號碼及保單號碼。</strong>詳情請參閱<a class="small-link" href="../legal.html">私隱政策與個人資料收集聲明</a>。</p>
+        </div>
+        <div class="actions">
+          <button class="btn btn--solid" id="book-submit" type="submit">提交免費對數預約</button>
+        </div>
+        <p id="book-status" class="status" role="status" aria-live="polite"></p>
+      </form>
+      <div class="book-ok" id="book-ok" hidden tabindex="-1">
+        <h3>已收到你的免費對數預約</h3>
+        <p>感謝預約。顧問將透過 WhatsApp 與你確認 20 分鐘線上對數核對時段（首輪不收費，可不開啟鏡頭）。等候確認期間，你可先使用下方《儲蓄保單整理表》記下重點年份與數字（表內填寫內容只留於本機，不會上傳）。</p>
+      </div>
+    </section>
 
     <section class="section section--setup" id="worksheet-start" aria-labelledby="worksheet-heading">
       <h2 id="worksheet-heading">填上你查到的資料</h2>
@@ -242,7 +319,7 @@
       </fieldset>
       <div class="complete-row">
         <div class="actions"><button class="btn btn--solid" id="complete" type="button" disabled>完成整理，查看摘要</button><button class="quiet-button" id="clear" type="button" disabled>清空本頁</button></div>
-        <p class="page-note">本頁不會替你提交資料、預約或作產品決定。本站不保存填寫內容；離開前請自行保存需要的版本。</p>
+        <p class="page-note">整理表不會替你提交資料、預約或作產品決定。本站不保存整理表填寫內容；離開前請自行保存需要的版本。</p>
         <p id="form-status" class="status" role="status" aria-live="polite"></p>
       </div>
     </div>
@@ -258,7 +335,7 @@
       <div class="next-actions">
         <section class="next-card"><h3>先帶走自己的整理</h3><p>可以只保存結果，之後對照文件再補資料。你不需要先聯絡任何人。</p><div class="actions"><button class="btn btn--solid" id="download-summary" type="button">下載我的文字摘要</button><button class="btn btn--ghost" id="copy-summary" type="button">複製摘要</button><button class="quiet-button" id="print-summary" type="button">列印／另存 PDF</button></div><p id="save-status" class="status" role="status" aria-live="polite"></p></section>
         <section class="next-card"><h3>有一個詞還未明白</h3><p>先看保證與非保證、退保與部分提取的分別，再帶著一條問題查文件。</p><div class="actions"><a class="btn btn--ghost" href="#learn">查看三項解說</a></div></section>
-        <section class="next-card"><h3>想找人對照一欄</h3><p>你可以先了解協助內容及安排。求助文字不會帶上這張表的金額或個人資料，由你預覽後決定是否傳送。</p><div class="actions"><button class="btn btn--ghost" id="show-help" type="button" aria-expanded="false" aria-controls="help-panel">先看協助說明</button></div></section>
+        <section class="next-card"><h3>想找人對照一欄</h3><p>可直接預約免費 20 分鐘線上對數核對（首輪只拆條款與數字，絕不硬銷），或先預覽求助文字。整理表的金額與答案不會隨表單或求助文字上傳。</p><div class="actions"><a class="btn btn--solid" href="#book">預約免費 20 分鐘線上對數</a><button class="btn btn--ghost" id="show-help" type="button" aria-expanded="false" aria-controls="help-panel">先看 Threads 協助說明</button></div></section>
       </div>
     </section>
 
@@ -285,7 +362,7 @@
     <div class="sources">
       <p>核對數字時，請以最新保單資料及條款為準。本表協助整理已知與未知，不會判斷應否保留、提取、退保或購買產品。</p>
       <p>概念參考：<a href="https://education.ia.org.hk/tc/tool/glossary.html" target="_blank" rel="noopener noreferrer">保監局常見詞彙</a> · <a href="https://www.ifec.org.hk/web/tc/other-resources/hot-topics/5-questions-getting-right-life-insurance.page" target="_blank" rel="noopener noreferrer">投委會人壽保險五問</a></p>
-      <p>填寫的金額只留在這部裝置。正式網站只統計開啟、開始、完成及前往 Threads 求助的次數，不包含表內答案。使用本機檔案時不傳送這些統計。下載、複製及列印由你的裝置處理。</p>
+      <p>整理表內填寫的金額只留在這部裝置，不會自動上傳。如你主動填寫上方預約表單，聯絡資料只於按下提交時經 Web3Forms 傳送至顧問電郵。正式網站只統計頁面開啟、開始、完成、前往協助及提交預約的次數，不包含整理表答案或個人資料。使用本機檔案時不傳送這些統計。下載、複製及列印由你的裝置處理。</p>
     </div>
   </main>
 
@@ -432,6 +509,58 @@
     byId('help-topic').addEventListener('change',function(){updateHelp();setStatus(byId('help-status'),'');});
     byId('copy-help').addEventListener('click',function(){copyText(byId('help-message').value,byId('help-message'),byId('help-status'));});
     updateHelp();
+
+    var bookForm=byId('booking-form'), bookSubmit=byId('book-submit'), bookStatus=byId('book-status'), bookOk=byId('book-ok');
+    function setFieldError(id,msg){
+      var el=byId(id), err=byId(id+'-error');
+      if(msg){el.setAttribute('aria-invalid','true');err.textContent=msg;err.hidden=false;}
+      else{el.removeAttribute('aria-invalid');err.textContent='';err.hidden=true;}
+    }
+    if(bookForm){
+      ['book-name','book-whatsapp','book-slot','book-consent'].forEach(function(id){
+        var el=byId(id);
+        if(el)el.addEventListener(id==='book-slot'||id==='book-consent'?'change':'input',function(){setFieldError(id,'');});
+      });
+      bookForm.addEventListener('submit',async function(e){
+        e.preventDefault();
+        var bot=byId('book-botcheck');
+        if(bot&&bot.checked)return;
+        var name=byId('book-name').value.trim();
+        var whatsapp=byId('book-whatsapp').value.trim();
+        var slot=byId('book-slot').value;
+        var source=byId('book-source').value;
+        var question=byId('book-question').value.trim();
+        var consent=byId('book-consent').checked;
+        var firstInvalid=null;
+        if(!name){setFieldError('book-name','請填寫你的稱呼。');firstInvalid=firstInvalid||'book-name';}else{setFieldError('book-name','');}
+        var digits=whatsapp.replace(/\D/g,'');
+        if(!whatsapp||digits.length<8){setFieldError('book-whatsapp','請填寫有效的 WhatsApp 號碼（至少 8 位數字）。');firstInvalid=firstInvalid||'book-whatsapp';}else{setFieldError('book-whatsapp','');}
+        if(!slot){setFieldError('book-slot','請選擇偏好時段。');firstInvalid=firstInvalid||'book-slot';}else{setFieldError('book-slot','');}
+        if(!consent){setFieldError('book-consent','提交前請先勾選同意個人資料收集聲明。');firstInvalid=firstInvalid||'book-consent';}else{setFieldError('book-consent','');}
+        if(firstInvalid){setStatus(bookStatus,'請檢查標示的必填欄位。',true);byId(firstInvalid).focus();return;}
+        bookSubmit.disabled=true;bookSubmit.textContent='提交中…';setStatus(bookStatus,'正在傳送預約申請，請稍候…',false);
+        var fd=new FormData();
+        fd.append('access_key','c9868a8f-6b79-494b-a801-eb84d48c5187');
+        fd.append('subject','免費 20 分鐘線上對數預約 — 儲蓄保單整理表');
+        fd.append('from_name','初級大人 · 儲蓄保單整理表');
+        fd.append('稱呼',name);
+        fd.append('WhatsApp',whatsapp);
+        fd.append('偏好時段',slot);
+        fd.append('最想核對的問題',question||'（未填寫）');
+        fd.append('你在哪裡看到我們',source||'（未填寫）');
+        fd.append('頁面來源','https://fqadulting.com/money-card/#book');
+        try{
+          var res=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Accept':'application/json'},body:fd});
+          var payload=await res.json().catch(function(){return {};});
+          if(!res.ok||!payload.success)throw new Error(payload.message||'Booking submission failed');
+          window.fqWorksheetEvent?.('booking-submit');
+          bookForm.hidden=true;bookOk.hidden=false;setStatus(bookStatus,'');bookOk.focus();
+        }catch(err){
+          bookSubmit.disabled=false;bookSubmit.textContent='重新提交免費對數預約';
+          setStatus(bookStatus,'提交未能完成，請稍後再試；亦可透過初級大人 Threads（@fq_adulting）私訊聯絡（請勿傳送身份證或保單號碼）。',true);
+        }
+      });
+    }
   })();
   </script>
 </body>

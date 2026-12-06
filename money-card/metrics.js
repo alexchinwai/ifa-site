@@ -5,7 +5,7 @@
       !['/money-card/', '/money-card/index.html'].includes(location.pathname) ||
       navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true) return;
 
-  const allowed = new Set(['worksheet-start', 'worksheet-complete', 'worksheet-help-click']);
+  const allowed = new Set(['worksheet-start', 'worksheet-complete', 'worksheet-help-click', 'booking-submit']);
   const counted = new Set();
   const page = {
     website: '44c99229-67f0-49a1-ad58-b3fba34ebf05',

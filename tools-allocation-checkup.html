@@ -225,13 +225,14 @@
         <span class="nav-item has-menu">
           <a href="/tools-index" class="nav-item__link" aria-current="page">工具</a>
           <ul class="submenu" id="menu-tools">
+            <li><a href="/money-card/" aria-label="儲蓄保單整理表與免費對數預約 — 分清保證與非保證金額，或預約免費 20 分鐘線上對數"><span class="submenu__title">儲蓄保單整理表與免費對數預約</span><span class="submenu__dek">分清保證與非保證，或預約免費 20 分鐘對數</span></a></li>
             <li><a href="/tools-premium-financing" aria-label="保費融資計算機 — 槓桿、利率、回本點與最差情況拆解"><span class="submenu__title">保費融資計算機</span><span class="submenu__dek">槓桿、利率、回本點與最差情況</span></a></li>
             <li><a href="/tools-compound-goal" aria-label="複利 / 儲蓄目標計算機 — 看時間與複利如何累積本金"><span class="submenu__title">複利 / 儲蓄目標計算機</span><span class="submenu__dek">每月供款 × 年期 × 假設回報的終值</span></a></li>
             <li><a href="/tools-allocation-checkup" aria-label="資產配置自我體檢 — 回答幾條問題,初步看你的配置缺口"><span class="submenu__title">資產配置自我體檢</span><span class="submenu__dek">幾條問題,初步看你的配置缺口</span></a></li>
           </ul>
         </span>
         <a href="/about">關於</a>
-        <a class="nav__cta" href="/#contact" data-umami-event="book-click">預約諮詢</a>
+        <a class="nav__cta" href="#book-form" data-umami-event="book-click">預約諮詢</a>
       </nav>
   </div></header>
 
@@ -377,14 +378,14 @@
           <input type="hidden" name="from_name" value="IFA 網站 · 資產配置自我體檢" />
           <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none !important;" />
           <input type="hidden" name="初步報告" id="form-report" value="（訪客未完成自測）" />
-          <p class="bookform__h">或者留下號碼，由我們聯絡你：預約 15 分鐘見面，帶著你這份初步報告詳談。</p>
+          <p class="bookform__h">或者留下號碼，由我們聯絡你：預約免費 20 分鐘線上對數核對（首輪只拆條款與數字，絕不硬銷），帶著你這份初步報告詳談。</p>
           <label class="bookform__l">稱呼<input type="text" name="稱呼" required autocomplete="name" /></label>
           <label class="bookform__l">WhatsApp 號碼<input type="tel" name="WhatsApp" required inputmode="tel" autocomplete="tel" placeholder="例如 9123 4567" /></label>
           <label class="bookform__l">電郵（可選）<input type="email" name="電郵" autocomplete="email" /></label>
-          <label class="bookform__c"><input type="checkbox" required /> 我同意以 WhatsApp 聯絡，並傳送我的資料與初步報告，只用於是次諮詢（詳見<a href="/legal" target="_blank" rel="noopener">私隱政策</a>）。</label>
-          <button type="submit" class="btn btn--solid" data-umami-event="book-submit">預約 15 分鐘，傾我的初步報告</button>
+          <label class="bookform__c"><input type="checkbox" required /> 我同意以 WhatsApp 聯絡，並經 Web3Forms 傳送我的資料與初步報告，只用於安排是次免費對數核對（資料保留 12 個月或於你要求時刪除，請勿提供身份證號碼或保單號碼，詳見<a href="/legal" target="_blank" rel="noopener">私隱政策</a>）。</label>
+          <button type="submit" class="btn btn--solid" data-umami-event="book-submit">預約免費 20 分鐘，核對我的初步報告</button>
           <p class="bookform__err" id="book-err" style="display:none;"></p>
-          <p class="bookform__ok" id="book-ok" style="display:none;">多謝你！我們已收到你的初步報告，通常一兩個工作天內會用 WhatsApp 與你聯絡，約 15 分鐘談談。等候期間，可以先看<a href="/glossary-index">理財詞典</a>或<a href="/article">相關文章</a>，下次傾談會更有用。</p>
+          <p class="bookform__ok" id="book-ok" style="display:none;">多謝你！我們已收到你的初步報告，通常一兩個工作天內會用 WhatsApp 與你聯絡，約免費 20 分鐘線上談談。等候期間，可以先看<a href="/glossary-index">理財詞典</a>或<a href="/article">相關文章</a>，下次傾談會更有用。</p>
         </form>
 
         <!-- ===== 初步 vs 詳細 報告（value ladder，放在預約下面）===== -->
@@ -430,9 +431,9 @@
         <div class="footer__name">初級大人的財商進化學院</div>
         <div class="footer__meta">FQ Adulting · 香港財商教育</div>
       </div>
-      <div class="footer__contact"><a href="/#contact" data-umami-event="book-click">預約諮詢</a><br /><a href="https://www.threads.com/@fq_adulting" target="_blank" rel="noopener noreferrer" data-umami-event="threads-click">Threads 私訊</a><br /><a href="https://www.instagram.com/fq_adulting" target="_blank" rel="noopener" data-umami-event="ig-click">Instagram</a> · <a href="https://www.youtube.com/@fqadulting" target="_blank" rel="noopener" data-umami-event="yt-click">YouTube</a></div>
+      <div class="footer__contact"><a href="#book-form" data-umami-event="book-click">預約諮詢</a><br /><a href="https://www.threads.com/@fq_adulting" target="_blank" rel="noopener noreferrer" data-umami-event="threads-click">Threads 私訊</a><br /><a href="https://www.instagram.com/fq_adulting" target="_blank" rel="noopener" data-umami-event="ig-click">Instagram</a> · <a href="https://www.youtube.com/@fqadulting" target="_blank" rel="noopener" data-umami-event="yt-click">YouTube</a></div>
     </div>
-    <p class="footer__legal">以上內容僅供一般參考，並不構成任何保險、投資或財務建議，亦不應視為產品要約或招攬。所有理財決定應在了解個人情況及產品條款後，諮詢持牌顧問。保費融資涉及槓桿，具利率波動及流動性風險，並不保證回報。本頻道內容由香港持牌獨立理財顧問把關，受香港保險業監管局(IA)、積金局(MPFA)及證券及期貨事務監察委員會(SFC)相關規例規管。&copy; 2026 初級大人的財商進化學院。 · <a href="/legal" style="color:var(--on-navy-soft);border-bottom:1px solid rgba(255,255,255,.3);">私隱政策</a></p>
+    <p class="footer__legal">以上內容僅供一般參考，並不構成任何保險、投資或財務建議，亦不應視為產品要約或招攬。所有理財決定應在了解個人情況及產品條款後，諮詢持牌顧問。保費融資涉及槓桿，具利率波動及流動性風險，並不保證回報。本頻道內容由香港持牌獨立理財顧問把關，受香港保險業監管局（IA）及積金局（MPFA）相關規例規管。&copy; 2026 初級大人的財商進化學院。 · <a href="/legal" style="color:var(--on-navy-soft);border-bottom:1px solid rgba(255,255,255,.3);">私隱政策</a></p>
   </div></footer>
 
   <script>
@@ -708,6 +709,25 @@
     if (!f) return;
     var ok  = document.getElementById('book-ok');
     var err = document.getElementById('book-err');
+    var post = document.getElementById('post-result');
+
+    function revealBookForm(){
+      var navLinks = document.getElementById('nav-links');
+      var navToggle = document.querySelector('.nav__toggle');
+      if (navLinks && navLinks.classList.contains('is-open')){
+        navLinks.classList.remove('is-open');
+        if (navToggle) navToggle.setAttribute('aria-expanded', 'false');
+      }
+      if (post && post.hidden){
+        post.hidden = false;
+        post.classList.add('reveal', 'is-in');
+      }
+      f.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    document.querySelectorAll('a[href="#book-form"]').forEach(function(a){
+      a.addEventListener('click', function(e){ e.preventDefault(); revealBookForm(); if (history.replaceState) history.replaceState(null, '', '#book-form'); });
+    });
+    if (location.hash === '#book-form') revealBookForm();
 
     function showOk(){
       Array.prototype.forEach.call(f.querySelectorAll('.bookform__h, label, button'), function(el){ el.style.display = 'none'; });
