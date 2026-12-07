@@ -1,11 +1,19 @@
-// Count worksheet actions without reading any form values or loading a remote script.
+// Count worksheet and quickcheck actions without reading any form values or loading a remote script.
 (() => {
   const pagePath = '/money-card/';
   if (location.origin !== 'https://fqadulting.com' ||
       !['/money-card/', '/money-card/index.html'].includes(location.pathname) ||
       navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true) return;
 
-  const allowed = new Set(['worksheet-start', 'worksheet-complete', 'worksheet-help-click', 'booking-submit']);
+  const allowed = new Set([
+    'quickcheck-start',
+    'quickcheck-complete',
+    'fq-wa-click',
+    'worksheet-start',
+    'worksheet-complete',
+    'worksheet-help-click',
+    'booking-submit',
+  ]);
   const counted = new Set();
   const page = {
     website: '44c99229-67f0-49a1-ad58-b3fba34ebf05',
@@ -31,5 +39,11 @@
     counted.add(name);
     send({ ...page, name });
   };
+
+  document.addEventListener('click', event => {
+    const target = event.target.closest?.('a[data-umami-event], button[data-umami-event]');
+    if (target) window.fqWorksheetEvent(target.dataset.umamiEvent);
+  });
+
   send(page);
 })();

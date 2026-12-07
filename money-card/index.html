@@ -52,7 +52,7 @@
     .example p{line-height:1.9;font-size:15px;}
     .example strong{color:var(--navy);font-weight:600;}
     .example p+p{margin-top:10px;}
-    .worksheet{margin-top:24px;}
+    .worksheet{margin-top:24px;scroll-margin-top:95px;}
     .group{border:1px solid var(--line-2);padding:24px;margin:0 0 20px;min-width:0;}
     .group legend{padding:0 9px;color:var(--navy);font-family:var(--serif);font-size:21px;font-weight:600;}
     .group legend span{font-family:var(--sans);font-size:12px;color:var(--gold-ink);letter-spacing:.14em;margin-right:8px;}
@@ -124,7 +124,38 @@
     .card-footer{border-top:1px solid var(--line-2);padding:25px 0;font-size:12px;line-height:1.9;}
     .card-footer__row{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;}
     .print-heading{display:none;}
+    .quickcheck{padding-top:26px;}
+    .qc-form{margin-top:16px;display:grid;gap:12px;}
+    .qc-q{border:1px solid var(--line-2);padding:15px 17px;margin:0;min-width:0;background:white;}
+    .qc-q legend{padding:0 6px;font-family:var(--serif);font-size:17px;font-weight:600;color:var(--navy);line-height:1.55;}
+    .qc-opts{display:grid;gap:7px;margin-top:8px;}
+    .qc-opt{display:flex;align-items:flex-start;gap:9px;padding:8px 10px;border:1px solid var(--line);border-radius:2px;cursor:pointer;font-size:14px;line-height:1.65;color:var(--navy);background:white;}
+    .qc-opt:has(input:checked){border-color:var(--navy);background:var(--cream);font-weight:500;}
+    .qc-opt input{width:18px;height:18px;flex:none;margin-top:3px;accent-color:var(--navy);}
+    .qc-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px;}
+    .qc-result{margin-top:18px;border:1px solid var(--line-2);border-left:4px solid var(--navy);padding:20px 22px;background:var(--cream);scroll-margin-top:95px;}
+    .qc-result.is-red{border-left-color:#914a36;background:#fbf4f2;}
+    .qc-result.is-yellow{border-left-color:#9a6d1f;background:#fcf8ee;}
+    .qc-result.is-green{border-left-color:#2e6b4e;background:#f2f8f5;}
+    .qc-badge{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.08em;padding:4px 10px;border:1px solid currentColor;margin-bottom:9px;}
+    .qc-result.is-red .qc-badge{color:#7d3926;}
+    .qc-result.is-yellow .qc-badge{color:#7a5311;}
+    .qc-result.is-green .qc-badge{color:#23543d;}
+    .qc-result h3{font-size:20px;margin-bottom:8px;}
+    .qc-result ol{padding-left:1.3em;margin:12px 0;display:grid;gap:9px;font-size:15px;line-height:1.8;}
+    .qc-result strong{color:var(--navy);font-weight:600;}
+    .cases-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px;}
+    .case-card{background:var(--cream);border:1px solid var(--line-2);padding:18px 20px;display:flex;flex-direction:column;}
+    .case-card__tag{font-size:12px;letter-spacing:.1em;color:var(--gold-ink);margin-bottom:7px;}
+    .case-card h3{font-size:18px;margin-bottom:8px;line-height:1.5;}
+    .case-card p,.case-card li{font-size:14px;line-height:1.8;}
+    .case-card ul{padding-left:1.2em;margin:9px 0 12px;display:grid;gap:6px;}
+    .case-card__end{margin-top:auto;padding-top:11px;border-top:1px solid var(--line);font-weight:600;color:var(--navy);}
+    .worksheet-fold{margin-top:34px;border-top:2px solid var(--navy);padding-top:8px;}
+    .worksheet-fold>summary{font-family:var(--serif);font-size:clamp(20px,4vw,24px);font-weight:600;color:var(--navy);padding:14px 0;}
+    @media(max-width:720px){.cases-grid{grid-template-columns:1fr;}}
     @media(max-width:600px){
+      .qc-q{padding:14px;}.qc-result,.case-card{padding:17px 15px;}
       .worksheet-page{padding-inline:20px;}
       .card-nav .container{padding-inline:20px;}
       .card-nav__back{font-size:12px;}
@@ -149,7 +180,7 @@
     @media print{
       @page{size:A4;margin:18mm;}
       body{background:white;font-size:11pt;color:#222;}
-      .card-nav,.intro,.book-section,.worksheet,.section--setup,.next-actions,.learn-panel,.help-panel,.sources,.card-footer,.actions,.saved-text,.status,.result-badge{display:none!important;}
+      .card-nav,.intro,.book-section,.worksheet,.section--setup,.next-actions,.learn-panel,.help-panel,.sources,.card-footer,.actions,.saved-text,.status,.result-badge,.quickcheck,.cases-section,.worksheet-fold{display:none!important;}
       .worksheet-page{max-width:none;padding:0;}
       .print-heading{display:block;font-size:11pt;margin-bottom:14px;color:#555;}
       .results{margin:0;padding:0;border:0;}
@@ -175,29 +206,93 @@
   <main id="main" class="container worksheet-page">
     <div class="intro">
       <header class="page-head">
-        <p class="kicker">FQ ADULTING · 自助整理工具</p>
+        <p class="kicker">FQ ADULTING · 自助檢視與整理工具</p>
         <h1>儲蓄保單整理表</h1>
-        <p class="standfirst">幾年後需要用錢，先對清楚保單的哪一行？把用錢年份、保證與非保證金額、往後供款放在一起，留下需要查清的問題。</p>
-        <div class="hero-actions">
-          <a class="btn btn--solid" href="#book">預約免費 20 分鐘線上對數</a>
-          <a class="btn btn--ghost" href="#worksheet-start">在本頁自行整理</a>
-          <a class="btn btn--ghost" href="savings-policy-worksheet.pdf" download="儲蓄保單整理表.pdf">下載空白填寫版 PDF</a>
-        </div>
-        <p class="page-note">自行填寫整理表不用登入或留聯絡資料，填寫內容只在本頁處理，不會上傳；請不要在整理表內填寫姓名、保單號碼或其他身分資料。如需協助核對，可於下方預約免費 20 分鐘線上對數。</p>
+        <p class="standfirst">不用翻出保單，30 秒完成 3 題快速檢視，先鎖定你下一步最應該核對的 3 個數字；下方亦可預約免費 20 分鐘線上對數，或展開整理表自行填寫。</p>
+        <p class="page-note">快速跳至：<a class="small-link" href="#book">預約免費 20 分鐘線上對數</a> · <a class="small-link" href="#worksheet-start" data-open-worksheet>展開完整 15 欄整理表</a> · <a class="small-link" href="savings-policy-worksheet.pdf" download="儲蓄保單整理表.pdf">下載空白 PDF</a></p>
+        <p class="page-note">本頁均於本機瀏覽器處理，無須登入，亦不會上傳保單內容；請勿填寫姓名、身份證號碼或保單號碼。</p>
       </header>
 
-      <div class="step-strip" aria-label="整理次序">
-        <div><span>01</span><p>圈出用錢年份</p></div>
-        <div><span>02</span><p>分開兩個金額</p></div>
-        <div><span>03</span><p>列清往後供款</p></div>
-      </div>
+      <section class="section quickcheck" id="quickcheck" aria-labelledby="qc-heading">
+        <p class="kicker">30 秒快速檢視 · 不用翻出保單</p>
+        <h2 id="qc-heading">先做 3 題快速檢視，找出你要核對的 3 個數字</h2>
+        <p class="section-intro">按目前印象選出最貼近的狀況即可，只會列出下一步最應該核對的 3 個數字，不判斷應否保留、提取或退保。</p>
+        <form class="qc-form" id="quickcheck-form" data-umami-event="quickcheck-start" autocomplete="off">
+          <fieldset class="qc-q">
+            <legend>01｜你預計大概何時需要動用這筆資金？</legend>
+            <div class="qc-opts">
+              <label class="qc-opt"><input type="radio" name="qc-q1" value="short" /><span>3 年內（近期置業、升學或家庭備用）</span></label>
+              <label class="qc-opt"><input type="radio" name="qc-q1" value="mid" /><span>3 至 10 年內（中期用錢時間表）</span></label>
+              <label class="qc-opt"><input type="radio" name="qc-q1" value="long" /><span>10 年以上，或暫無特定用錢年份</span></label>
+              <label class="qc-opt"><input type="radio" name="qc-q1" value="unsure" /><span>尚未把用錢年份與保單年度對照</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="qc-q">
+            <legend>02｜你是否曾分開核對「保證」與「非保證」退保金額，以及保單貨幣？</legend>
+            <div class="qc-opts">
+              <label class="qc-opt"><input type="radio" name="qc-q2" value="clear" /><span>已分開核對兩欄，並確認保單與用款貨幣</span></label>
+              <label class="qc-opt"><input type="radio" name="qc-q2" value="total_only" /><span>只記得預期總額，未分開保證欄或未對齊貨幣</span></label>
+              <label class="qc-opt"><input type="radio" name="qc-q2" value="never" /><span>尚未翻看該年份利益說明文件或保單貨幣</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="qc-q">
+            <legend>03｜由現在至用錢前，你是否清楚尚餘保費與紅利非保證性質？</legend>
+            <div class="qc-opts">
+              <label class="qc-opt"><input type="radio" name="qc-q3" value="clear" /><span>清楚尚餘供款期數與金額，且不依賴紅利抵繳</span></label>
+              <label class="qc-opt"><input type="radio" name="qc-q3" value="unsure_offset" /><span>大概知道供款期，但不確定紅利對減或提取條款</span></label>
+              <label class="qc-opt"><input type="radio" name="qc-q3" value="unclear" /><span>不清楚尚欠保費，亦未核實供款與保單年期</span></label>
+            </div>
+          </fieldset>
+        </form>
+        <div class="qc-bar">
+          <p class="status" id="qc-status" role="status" aria-live="polite" style="margin-top:0;">已選 0 / 3 題；選齊後即會顯示下一步最應該核對的 3 個數字。</p>
+          <button class="quiet-button" id="qc-reset" type="button" hidden>重設 3 題選擇</button>
+        </div>
 
-      <section class="section" aria-labelledby="example-heading">
-        <h2 id="example-heading">先看一個假設例子</h2>
-        <div class="example">
-          <p class="example__label">假設 · 港元 · 按原定繼續供款</p>
-          <p>某家庭五年後需要 <strong>20 萬</strong>。該年列明的保證退保發還金額是 <strong>15 萬</strong>，另列非保證部分 <strong>8 萬</strong>。</p>
-          <p>15 萬與需要金額相差 5 萬；兩項相加的 23 萬包括非保證部分。這兩個對照都<strong>不能直接回答保留保障時可提取多少</strong>。還要查看其他資金、未繳保費、提取條件及對保障的影響。</p>
+        <section class="qc-result" id="qc-result" hidden data-umami-event="quickcheck-complete" aria-labelledby="qc-result-heading" aria-live="polite">
+          <span class="qc-badge" id="qc-badge"></span>
+          <h3 id="qc-result-heading" tabindex="-1">你下一步最應該核對的 3 個數字</h3>
+          <p class="section-intro" id="qc-principle"></p>
+          <ol id="qc-numbers"></ol>
+          <p class="page-note">以上只列出應核對的數字與一般條款概念，不代替個別保單查核，亦不作任何退保、轉保或保留建議。</p>
+          <div class="actions">
+            <a class="btn btn--solid" id="qc-book-btn" href="#book">預約免費 20 分鐘線上對數</a>
+            <button class="btn btn--ghost" id="qc-open-worksheet" type="button">展開完整《儲蓄保單整理表》</button>
+            <!-- 預留 FQ WhatsApp 插槽：未設定號碼前保持 hidden，不顯示按鈕 -->
+            <a class="btn btn--ghost" id="qc-wa-btn" hidden aria-hidden="true" data-umami-event="fq-wa-click" target="_blank" rel="noopener noreferrer">以 WhatsApp 傳送 3 題摘要</a>
+          </div>
+          <p class="page-note" id="qc-wa-note" hidden>預填訊息僅含以上 3 題選擇與結果狀態，不含姓名、身份證號碼、保單號碼或任何金額。</p>
+        </section>
+      </section>
+
+      <section class="section cases-section" id="cases" aria-labelledby="cases-heading">
+        <p class="kicker">批改對數示例 · 純數字與條款核對</p>
+        <h2 id="cases-heading">兩個模擬個案：線上對數先核對哪幾行？</h2>
+        <p class="section-intro">以下均為虛構數字示例，示範如何把保單年度、保證金額、供款與條款拆開對照。</p>
+        <div class="cases-grid">
+          <article class="case-card">
+            <p class="case-card__tag">模擬個案（虛構數字示例）· 儲蓄保單</p>
+            <h3>個案一｜儲蓄保單 5 年後用錢核對</h3>
+            <p><strong>設定（港元）</strong>：5 年供款期，年繳 60,000，已繳 3 年共 180,000，尚餘 2 年共 120,000（總投入 300,000）。計劃第 8 個保單年度動用 280,000；文件列示保證退保金額 235,000、非保證部分 85,000（合計 320,000）。</p>
+            <ul>
+              <li><strong>對比總保費</strong>：保證退保 235,000 較總保費 300,000 少 65,000。</li>
+              <li><strong>對比需要</strong>：單計保證 235,000 較 280,000 差 45,000；預期合計 320,000 雖多出 40,000，但非保證紅利可高於或低於預期。</li>
+              <li><strong>待查條款</strong>：第 8 年能否保留保單下部分提取 280,000、提取後保障變化，及保單以外現金能否補齊 45,000 差額。</li>
+            </ul>
+            <p class="case-card__end">對數結論：數字與條款已核對清楚；是否繼續由讀者按自己的用錢安排決定。</p>
+          </article>
+
+          <article class="case-card">
+            <p class="case-card__tag">模擬個案（虛構數字示例）· 儲蓄保及醫療條款</p>
+            <h3>個案二｜儲蓄主約附加醫療保障核對</h3>
+            <p><strong>設定（港元）</strong>：同一保單含儲蓄主約及住院醫療附加保障，現為第 6 個保單年度。現年總保費 22,800，主約定額年繳 16,000（15 年供款尚餘 9 年共 144,000），醫療附加費現年 6,800（按年齡調整）。主約保證現金價值 52,000、非保證周年紅利 14,000（合計 66,000）；醫療設每年度墊底費 20,000。</p>
+            <ul>
+              <li><strong>拆開保費</strong>：22,800 中僅 16,000 屬固定供款；醫療 6,800 隨年齡調整，第 15 年供完主約後醫療部分仍須續繳。</li>
+              <li><strong>核對抵繳</strong>：全數動用非保證紅利 14,000，仍較總保費 22,800 少 8,800（亦較主約 16,000 少 2,000），且紅利非保證。</li>
+              <li><strong>醫療條款</strong>：須確認住院索償時每年墊底費 20,000 是否有團體醫保或備用現金承接，及調整附加保障對主約的限制。</li>
+            </ul>
+            <p class="case-card__end">對數結論：數字與條款已核對清楚；是否繼續由讀者按自己的用錢安排決定。</p>
+          </article>
         </div>
       </section>
     </div>
@@ -267,13 +362,21 @@
       </div>
     </section>
 
-    <section class="section section--setup" id="worksheet-start" aria-labelledby="worksheet-heading">
-      <h2 id="worksheet-heading">填上你查到的資料</h2>
-      <p class="section-intro">拿出最新的保單資料，先對同一個用錢年份及幣種。每欄都可留白，摘要會保留「未查明」；已確認為零才填 0。填完後按「完成整理」，才產生摘要。</p>
-      <noscript><p class="example">本頁互動需要 JavaScript。你仍可<a class="small-link" href="savings-policy-worksheet.pdf" download="儲蓄保單整理表.pdf">下載空白 PDF</a>，在裝置上填寫或列印。</p></noscript>
-    </section>
+    <details class="worksheet-fold" id="worksheet-fold">
+      <summary>展開完整《儲蓄保單整理表》（15 欄本機填寫 · 下載空白 PDF）</summary>
+      <div class="step-strip" aria-label="整理次序">
+        <div><span>01</span><p>圈出用錢年份</p></div>
+        <div><span>02</span><p>分開兩個金額</p></div>
+        <div><span>03</span><p>列清往後供款</p></div>
+      </div>
 
-    <div class="worksheet" id="worksheet" autocomplete="off">
+      <section class="section section--setup" id="worksheet-start" aria-labelledby="worksheet-heading">
+        <h2 id="worksheet-heading">填上你查到的資料</h2>
+        <p class="section-intro">拿出最新的保單資料，先對同一個用錢年份及幣種。每欄都可留白，摘要會保留「未查明」；已確認為零才填 0。填完後按「完成整理」，才產生摘要。亦可<a class="small-link" href="savings-policy-worksheet.pdf" download="儲蓄保單整理表.pdf">下載空白填寫版 PDF</a>。</p>
+        <noscript><p class="example">本頁互動需要 JavaScript。你仍可<a class="small-link" href="savings-policy-worksheet.pdf" download="儲蓄保單整理表.pdf">下載空白 PDF</a>，在裝置上填寫或列印。</p></noscript>
+      </section>
+
+      <div class="worksheet" id="worksheet" autocomplete="off">
       <fieldset class="group">
         <legend><span>01</span>這筆錢準備何時使用？</legend>
         <div class="field-grid">
@@ -323,6 +426,7 @@
         <p id="form-status" class="status" role="status" aria-live="polite"></p>
       </div>
     </div>
+    </details>
 
     <section class="results" id="results" hidden aria-labelledby="result-heading">
       <p class="print-heading">初級大人的財商進化學院 · fqadulting.com/money-card/</p>
@@ -348,7 +452,7 @@
 
     <section class="help-panel" id="help-panel" hidden aria-labelledby="help-heading">
       <h2 id="help-heading" tabindex="-1">由你決定是否聯絡</h2>
-      <p>你可以提出一個想核實的保單欄位問題，先了解免費對數的範圍及安排。涉及保留、提取或退保等個別決定，需要按完整情況及文件另行了解。</p>
+      <p>你可以提出一個想核實的保單欄位問題，先了解免費對數的範圍及安排。涉及保留、提取或退保等個別決定，請向原保險公司或你的持牌顧問查詢。</p>
       <label for="help-topic">先選一個想了解的方向</label>
       <select class="help-select" id="help-topic"><option value="figures">怎樣看該年的保證與非保證金額</option><option value="withdrawal">部分提取與退保的條件有何不同</option><option value="protection">提取後對保障有甚麼影響</option><option value="premium">用錢前後的供款如何核對</option><option value="scope">先了解協助的範圍及安排</option></select>
       <label for="help-message">求助文字預覽</label>
@@ -361,8 +465,8 @@
 
     <div class="sources">
       <p>核對數字時，請以最新保單資料及條款為準。本表協助整理已知與未知，不會判斷應否保留、提取、退保或購買產品。</p>
-      <p>概念參考：<a href="https://education.ia.org.hk/tc/tool/glossary.html" target="_blank" rel="noopener noreferrer">保監局常見詞彙</a> · <a href="https://www.ifec.org.hk/web/tc/other-resources/hot-topics/5-questions-getting-right-life-insurance.page" target="_blank" rel="noopener noreferrer">投委會人壽保險五問</a></p>
-      <p>整理表內填寫的金額只留在這部裝置，不會自動上傳。如你主動填寫上方預約表單，聯絡資料只於按下提交時經 Web3Forms 傳送至初級大人的預約電郵。正式網站只統計頁面開啟、開始、完成、前往協助及提交預約的次數，不包含整理表答案或個人資料。使用本機檔案時不傳送這些統計。下載、複製及列印由你的裝置處理。</p>
+      <p>概念參考：<a href="https://education.ia.org.hk/tc/tool/glossary.html" target="_blank" rel="noopener noreferrer">保監局常見詞彙</a> · <a href="https://education.ia.org.hk/tc/product/life-insurance.html" target="_blank" rel="noopener noreferrer">保監局人壽保險</a> · <a href="https://www.ifec.org.hk/web/tc/other-resources/hot-topics/5-questions-getting-right-life-insurance.page" target="_blank" rel="noopener noreferrer">投委會人壽保險五問</a> · <a href="https://www.consumer.org.hk/tc/press-release/476-endowment-policies" target="_blank" rel="noopener noreferrer">消委會儲蓄壽險與外幣風險提示</a></p>
+      <p>快速檢視與整理表資料只留於本機，不會自動上傳；預約資料僅於提交時經 Web3Forms 傳送。正式網站只統計頁面開啟、檢視開始與完成、整理表開始與完成、前往協助、預約提交及 WhatsApp 按鈕點擊次數，不含題目答案、填寫數字或個人資料。</p>
     </div>
   </main>
 
@@ -561,6 +665,91 @@
         }
       });
     }
+
+    var qcForm=byId('quickcheck-form'),qcResult=byId('qc-result'),qcStatus=byId('qc-status'),qcReset=byId('qc-reset');
+    var FQ_WA_NUMBER=''; // TODO(開通後啟用): 填入獨立 FQ WhatsApp Business 號碼（如 852XXXXXXXX）後自動顯示按鈕
+    var qcScores={'qc-q1':{short:2,mid:1,long:0,unsure:2},'qc-q2':{clear:0,total_only:1,never:2},'qc-q3':{clear:0,unsure_offset:1,unclear:2}};
+    var qcCards={
+      red:{
+        cls:'is-red',badge:'紅燈｜優先核對',
+        principle:'多項年份、金額或供款數字仍未核實；通用解說不能代替個別保單查核，建議先核對以下 3 個數字：',
+        items:[
+          ['用錢日期對應的「保單年度」','利益說明文件按生效日計年，不能單靠西曆相減；須先對準用錢當天屬第幾個保單年度，並與儲蓄目標一併考量。'],
+          ['該年度「保證退保發還金額」與「保單貨幣」','非保證紅利可高於或低於預期，早期退保可收金額亦可能遠低於已繳保費；外幣保單另須分清保單與用款貨幣的匯率風險。'],
+          ['至用錢當日的「尚餘須繳保費總額」','供款期可短於保單年期，供完不代表提早退保可取回全部已繳保費；如有紅利對減保費，預期紅利不足時仍可能須自費繳款。']
+        ]
+      },
+      yellow:{
+        cls:'is-yellow',badge:'黃燈｜重點釐清',
+        principle:'已掌握部分年份或供款方向，但仍有關鍵數字與條款邊界待核實；建議先對清楚這 3 個數字：',
+        items:[
+          ['同年「保證退保金額」與「非保證部分」差額','非保證紅利並非承諾，戶口價值亦不等同退保價值；扣除退保費用後，實際可收金額可能較低。'],
+          ['用錢前後的「已繳與尚餘保費數字」','保費承擔須配合家庭財務能力；供款完結不等於可取回全部已繳保費，須分別核對用錢前後的剩餘年期與金額。'],
+          ['保留保障下「部分提取上限」或「保單借款利率」','退保屬終止保單，不能以退保金額推斷部分提取額度；如擬按保單價值借款，須向保險公司核實利率、起息日及還款安排。']
+        ]
+      },
+      green:{
+        cls:'is-green',badge:'綠燈｜定期覆核',
+        principle:'已分開檢視年期、保證金額與供款範圍；不同計劃條款各異，建議按最新文件覆核以下 3 個數字：',
+        items:[
+          ['最新週年通知書的「周年紅利與積存實數」','已派周年紅利留在保險公司積存時，留存利息屬非保證；過往派發紀錄不能單獨證明現時可提取餘額。'],
+          ['「保留保障提取限制」與「身故賠償額」條件','利益說明文件同時列出退保發還金額與身故賠償額，兩者對應事件不同；須核實提取後對保障額及往後供款的影響。'],
+          ['「保單與用款貨幣對齊」及「保費承擔能力」','外幣保單仍受匯率升跌影響購買力；往後年度保費亦須持續配合自身及家庭財務能力一併考量。']
+        ]
+      }
+    };
+    function openWorksheet(targetId){
+      var fold=byId('worksheet-fold');
+      if(fold&&!fold.open)fold.open=true;
+      var target=byId(targetId||'worksheet-start');
+      if(target)target.scrollIntoView({behavior:'smooth'});
+    }
+    if(qcForm){
+      var qcDoneOnce=false;
+      function updateQuickCheck(){
+        var names=['qc-q1','qc-q2','qc-q3'],picked={},count=0;
+        names.forEach(function(n){var el=qcForm.querySelector('input[name="'+n+'"]:checked');if(el){picked[n]=el;count++;}});
+        qcReset.hidden=count===0;
+        if(count<3){qcResult.hidden=true;setStatus(qcStatus,'已選 '+count+' / 3 題；選齊後即會顯示下一步最應該核對的 3 個數字。');return;}
+        var s1=qcScores['qc-q1'][picked['qc-q1'].value],s2=qcScores['qc-q2'][picked['qc-q2'].value],s3=qcScores['qc-q3'][picked['qc-q3'].value];
+        var level=(s2===0&&s3===0&&s1<=1)?'green':(s1+s2+s3>=4?'red':'yellow');
+        var cfg=qcCards[level];
+        qcResult.className='qc-result '+cfg.cls;
+        byId('qc-badge').textContent=cfg.badge;
+        byId('qc-principle').textContent=cfg.principle;
+        var ol=byId('qc-numbers');ol.replaceChildren();
+        cfg.items.forEach(function(pair){var li=document.createElement('li'),b=document.createElement('strong');b.textContent=pair[0]+'：';li.append(b,document.createTextNode(pair[1]));ol.appendChild(li);});
+        var waBtn=byId('qc-wa-btn'),waNote=byId('qc-wa-note');
+        if(FQ_WA_NUMBER){
+          var qText=function(el){return el.closest('label').textContent.trim();};
+          var msg='你好，我在初級大人網站完成 3 題快速檢視（'+cfg.badge+'），想了解免費 20 分鐘線上對數：\n1. 用錢時間：'+qText(picked['qc-q1'])+'\n2. 金額與幣種：'+qText(picked['qc-q2'])+'\n3. 尚餘供款：'+qText(picked['qc-q3'])+'\n（不含姓名、身份證或保單號碼）';
+          waBtn.href='https://wa.me/'+FQ_WA_NUMBER+'?text='+encodeURIComponent(msg);
+          waBtn.hidden=false;waBtn.removeAttribute('aria-hidden');waNote.hidden=false;
+        }else{
+          waBtn.hidden=true;waBtn.setAttribute('aria-hidden','true');waNote.hidden=true;waBtn.removeAttribute('href');
+        }
+        var wasHidden=qcResult.hidden;
+        qcResult.hidden=false;
+        setStatus(qcStatus,'已完成 3 題檢視（'+cfg.badge+'），以下列出你下一步最應該核對的 3 個數字。');
+        if(!qcDoneOnce){qcDoneOnce=true;window.fqWorksheetEvent?.('quickcheck-complete');}
+        if(wasHidden)qcResult.scrollIntoView({behavior:'smooth',block:'nearest'});
+      }
+      qcForm.addEventListener('submit',function(e){e.preventDefault();});
+      qcForm.addEventListener('change',function(){window.fqWorksheetEvent?.('quickcheck-start');updateQuickCheck();});
+      qcReset.addEventListener('click',function(){qcForm.querySelectorAll('input[type="radio"]').forEach(function(r){r.checked=false;});qcDoneOnce=false;updateQuickCheck();});
+      byId('qc-open-worksheet').addEventListener('click',function(){openWorksheet('worksheet-start');byId('purpose').focus({preventScroll:true});});
+      byId('qc-book-btn').addEventListener('click',function(){var el=byId('book-name');if(el)setTimeout(function(){el.focus({preventScroll:true});},250);});
+    }
+    document.querySelectorAll('[data-open-worksheet]').forEach(function(el){el.addEventListener('click',function(){openWorksheet('worksheet-start');});});
+    function checkWorksheetHash(){
+      if(['#worksheet','#worksheet-start','#results'].indexOf(location.hash)!==-1){
+        var f=byId('worksheet-fold');
+        if(f)f.open=true;
+        var t=byId(location.hash.slice(1));
+        if(t&&!t.hidden)t.scrollIntoView();
+      }
+    }
+    window.addEventListener('hashchange',checkWorksheetHash);checkWorksheetHash();
   })();
   </script>
 </body>
